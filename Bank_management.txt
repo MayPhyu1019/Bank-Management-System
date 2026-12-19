@@ -1,0 +1,226 @@
+CREATE DATABASE IF NOT EXISTS `your_database_name` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE `your_database_name`;
+
+-- -----------------------------------------------------------------
+-- Table structure for table `branch`
+-- -----------------------------------------------------------------
+DROP TABLE IF EXISTS `branch`;
+CREATE TABLE `branch` (
+  `branch_id` int NOT NULL AUTO_INCREMENT,
+  `branch_name` varchar(100) NOT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`branch_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table `branch`
+LOCK TABLES `branch` WRITE;
+INSERT INTO `branch` VALUES 
+(1, 'Branch A', 'Yangon'),
+(2, 'Branch B', 'Mandalay');
+UNLOCK TABLES;
+
+-- -----------------------------------------------------------------
+-- Table structure for table `client`
+-- -----------------------------------------------------------------
+DROP TABLE IF EXISTS `client`;
+CREATE TABLE `client` (
+  `branch_id` int NOT NULL,
+  `client_id` int NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `address` varchar(255) DEFAULT NULL,
+  `phone` varchar(11) NOT NULL,
+  `nrc` varchar(50) NOT NULL,
+  PRIMARY KEY (`branch_id`,`client_id`),
+  UNIQUE KEY `nrc` (`nrc`),
+  CONSTRAINT `client_ibfk_1` FOREIGN KEY (`branch_id`) REFERENCES `branch` (`branch_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table `client`
+LOCK TABLES `client` WRITE;
+INSERT INTO `client` VALUES 
+(1, 1, 'Aung Aung', 'aung@gmail.com', 'Yangon', '09111111111', '12/ABC(N)123456'),
+(1, 2, 'Su Su', 'susu@gmail.com', 'Yangon', '09222222222', '12/ABC(N)234567'),
+(1, 3, 'Kyaw Kyaw', 'kyaw@gmail.com', 'Yangon', '09333333333', '12/ABC(N)567890'),
+(1, 4, 'May May', 'maymay@gmail.com', 'Yangon', '09444444444', '12/ABC(N)678901'),
+(1, 5, 'Tun Tun', 'tuntun@gmail.com', 'Yangon', '09555555555', '12/ABC(N)789012'),
+(1, 6, 'Ei Ei', 'eiei@gmail.com', 'Yangon', '09666666666', '12/ABC(N)890123'),
+(1, 7, 'Zaw Zaw', 'zawzaw@gmail.com', 'Yangon', '09777777777', '12/ABC(N)901234'),
+(1, 8, 'Thiri Thiri', 'thiri@gmail.com', 'Yangon', '09888888888', '12/ABC(N)012345'),
+(1, 9, 'Aye Aye', 'ayeaye@gmail.com', 'Yangon', '09999999999', '12/ABC(N)112233'),
+(1, 10, 'Htet Htet', 'htet@gmail.com', 'Yangon', '09012345678', '12/ABC(N)223344'),
+(1, 11, 'Aye Chan', 'ayechan@gmail.com', 'Yangon', '09123456781', '12/ABC(N)334455'),
+(1, 12, 'Nandar Win', 'nandarwin@gmail.com', 'Yangon', '09234567812', '12/ABC(N)445566'),
+(1, 13, 'Thant Zin', 'thantzin@gmail.com', 'Yangon', '09345678123', '12/ABC(N)556677'),
+(1, 14, 'Su Wai', 'suwai@gmail.com', 'Yangon', '09456781234', '12/ABC(N)667788'),
+(1, 15, 'Kyaw Zin', 'kyawzin@gmail.com', 'Yangon', '09567812345', '12/ABC(N)778899'),
+(1, 16, 'May Zin', 'mayzin@gmail.com', 'Yangon', '09678123456', '12/ABC(N)889900'),
+(1, 17, 'Htet Naing', 'htetnaing@gmail.com', 'Yangon', '09781234567', '12/ABC(N)990011'),
+(1, 18, 'Cherry Win', 'cherrywin@gmail.com', 'Yangon', '09812345678', '12/ABC(N)101112'),
+(1, 19, 'Aung Min', 'aungmin@gmail.com', 'Yangon', '09923456789', '12/ABC(N)121314'),
+(1, 20, 'Thiri Win', 'thiriwin@gmail.com', 'Yangon', '09034567891', '12/ABC(N)141516'),
+(2, 1, 'Mg Mg', 'mgmg@gmail.com', 'Mandalay', '09134567890', '9/DEF(N)345678'),
+(2, 2, 'Hla Hla', 'hlahla@gmail.com', 'Mandalay', '09245678901', '9/DEF(N)456789'),
+(2, 3, 'Min Min', 'minmin@gmail.com', 'Mandalay', '09356789012', '9/DEF(N)112233'),
+(2, 4, 'Mya Mya', 'myamya@gmail.com', 'Mandalay', '09467890123', '9/DEF(N)223344'),
+(2, 5, 'Ko Ko', 'koko@gmail.com', 'Mandalay', '09578901234', '9/DEF(N)334455'),
+(2, 6, 'Khin Khin', 'khinkhin@gmail.com', 'Mandalay', '09689012345', '9/DEF(N)445566'),
+(2, 7, 'Nay Nay', 'naynay@gmail.com', 'Mandalay', '09790123456', '9/DEF(N)556677'),
+(2, 8, 'Wai Wai', 'waiwai@gmail.com', 'Mandalay', '09801234567', '9/DEF(N)667788'),
+(2, 9, 'Phyu Phyu', 'phyuphyu@gmail.com', 'Mandalay', '09912345678', '9/DEF(N)778899'),
+(2, 10, 'Su Mon', 'sumon@gmail.com', 'Mandalay', '09023456789', '9/DEF(N)889900'),
+(2, 11, 'Aung Ko', 'aungko@gmail.com', 'Mandalay', '09145678902', '9/XYZ(N)100001'),
+(2, 12, 'Su Mon', 'sumon2@gmail.com', 'Mandalay', '09256789013', '9/XYZ(N)100002'),
+(2, 13, 'Myo Min', 'myomin@gmail.com', 'Mandalay', '09367890124', '9/XYZ(N)100003'),
+(2, 14, 'Hnin Hnin', 'hninhnin@gmail.com', 'Mandalay', '09478901235', '9/XYZ(N)100004'),
+(2, 15, 'Zaw Lin', 'zawlin@gmail.com', 'Mandalay', '09589012346', '9/XYZ(N)100005'),
+(2, 16, 'Ei Mon', 'eimon@gmail.com', 'Mandalay', '09690123457', '9/XYZ(N)100006'),
+(2, 17, 'Nay Lin', 'naylin@gmail.com', 'Mandalay', '09701234568', '9/XYZ(N)100007'),
+(2, 18, 'Phyo Min', 'phyomin@gmail.com', 'Mandalay', '09812345679', '9/XYZ(N)100008'),
+(2, 19, 'Mya Thazin', 'myathazin@gmail.com', 'Mandalay', '09923456780', '9/XYZ(N)100009'),
+(2, 20, 'Win Naing', 'winnaing@gmail.com', 'Mandalay', '09034567892', '9/XYZ(N)100010');
+UNLOCK TABLES;
+
+-- -----------------------------------------------------------------
+-- Table structure for table `local_admin`
+-- -----------------------------------------------------------------
+DROP TABLE IF EXISTS `local_admin`;
+CREATE TABLE `local_admin` (
+  `admin_id` int NOT NULL AUTO_INCREMENT,
+  `username` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `admin_name` varchar(100) NOT NULL,
+  `branch_id` int NOT NULL,
+  PRIMARY KEY (`admin_id`),
+  UNIQUE KEY `username` (`username`),
+  KEY `branch_id` (`branch_id`),
+  CONSTRAINT `local_admin_ibfk_1` FOREIGN KEY (`branch_id`) REFERENCES `branch` (`branch_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table `local_admin`
+LOCK TABLES `local_admin` WRITE;
+INSERT INTO `local_admin` VALUES 
+(1, 'localadminA', 'localadmin1', 'Local Admin A', 1),
+(2, 'localadminB', 'localadmin2', 'Local Admin B', 2);
+UNLOCK TABLES;
+
+-- -----------------------------------------------------------------
+-- Table structure for table `staff`
+-- -----------------------------------------------------------------
+DROP TABLE IF EXISTS `staff`;
+CREATE TABLE `staff` (
+  `staff_id` int NOT NULL,
+  `staff_name` varchar(100) NOT NULL,
+  `branch_id` int NOT NULL,
+  PRIMARY KEY (`branch_id`,`staff_id`),
+  CONSTRAINT `staff_ibfk_1` FOREIGN KEY (`branch_id`) REFERENCES `branch` (`branch_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table `staff`
+LOCK TABLES `staff` WRITE;
+INSERT INTO `staff` VALUES 
+(1, 'Aung Aung', 1),
+(2, 'Su Su', 1),
+(3, 'Mg Mg', 1),
+(4, 'Hla Hla', 1),
+(5, 'Kyaw Kyaw', 1),
+(6, 'May May', 1),
+(7, 'Tun Tun', 1),
+(8, 'Ei Ei', 1),
+(9, 'Zaw Zaw', 1),
+(10, 'Thiri Thiri', 1),
+(11, 'Aung Win', 1),
+(12, 'Su Su Mon', 1),
+(13, 'Kyaw Zin', 1),
+(14, 'May Thazin', 1),
+(15, 'Htet Naing', 1),
+(1, 'Min Min', 2),
+(2, 'Mya Mya', 2),
+(3, 'Ko Ko', 2),
+(4, 'Khin Khin', 2),
+(5, 'Nay Nay', 2),
+(6, 'Htet Htet', 2),
+(7, 'Wai Wai', 2),
+(8, 'Phyu Phyu', 2),
+(9, 'Win Win', 2),
+(10, 'Su Mon', 2),
+(11, 'Myo Min', 2),
+(12, 'Hnin Hnin', 2),
+(13, 'Zaw Lin', 2),
+(14, 'Ei Mon', 2),
+(15, 'Nay Lin', 2);
+UNLOCK TABLES;
+
+-- -----------------------------------------------------------------
+-- Table structure for table `transfer`
+-- -----------------------------------------------------------------
+DROP TABLE IF EXISTS `transfer`;
+CREATE TABLE `transfer` (
+  `transfer_id` int NOT NULL AUTO_INCREMENT,
+  `receiver_id` int DEFAULT NULL,
+  `receiver_name` varchar(100) NOT NULL,
+  `receiver_nrc` varchar(50) DEFAULT NULL,
+  `receiver_phone` varchar(30) DEFAULT NULL,
+  `from_branch_id` int NOT NULL,
+  `to_branch_id` int NOT NULL,
+  `amount` decimal(15,2) NOT NULL,
+  `transfer_date` datetime DEFAULT CURRENT_TIMESTAMP,
+  `client_id` int NOT NULL,
+  `staff_id` int NOT NULL,
+  `staff_branch_id` int DEFAULT NULL,
+  PRIMARY KEY (`transfer_id`),
+  KEY `to_branch_id` (`to_branch_id`),
+  KEY `client_id` (`client_id`),
+  KEY `staff_id` (`staff_id`),
+  KEY `idx_transfer_staff` (`staff_branch_id`,`staff_id`),
+  KEY `idx_transfer_client_branch` (`from_branch_id`,`client_id`),
+  CONSTRAINT `fk_transfer_client` FOREIGN KEY (`from_branch_id`, `client_id`) REFERENCES `client` (`branch_id`, `client_id`),
+  CONSTRAINT `fk_transfer_staff` FOREIGN KEY (`staff_branch_id`, `staff_id`) REFERENCES `staff` (`branch_id`, `staff_id`),
+  CONSTRAINT `transfer_ibfk_1` FOREIGN KEY (`from_branch_id`) REFERENCES `branch` (`branch_id`),
+  CONSTRAINT `transfer_ibfk_2` FOREIGN KEY (`to_branch_id`) REFERENCES `branch` (`branch_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table `transfer`
+LOCK TABLES `transfer` WRITE;
+INSERT INTO `transfer` VALUES 
+(1, 3, 'Min Min', '9/DEF(N)112233', '0933445566', 1, 2, 100000.00, '2026-08-20 10:15:00', 1, 1, 1),
+(2, 5, 'Ko Ko', '9/DEF(N)334455', '0955667788', 1, 2, 250000.00, '2026-08-20 10:15:00', 2, 2, 1),
+(3, 8, 'Wai Wai', '9/DEF(N)667788', '0988990011', 1, 2, 50000.00, '2026-08-20 10:15:00', 5, 5, 1),
+(4, 11, 'Aung Ko', '9/XYZ(N)100001', '0913456789', 1, 2, 75000.00, '2026-08-21 11:20:00', 7, 7, 1),
+(5, 15, 'Zaw Lin', '9/XYZ(N)100005', '0957890123', 1, 2, 1000000.00, '2026-08-21 11:20:00', 10, 10, 1),
+(6, 2, 'Su Su', '12/ABC(N)234567', '09222222222', 2, 1, 200000.00, '2026-08-21 11:20:00', 2, 2, 2),
+(7, 7, 'Zaw Zaw', '12/ABC(N)901234', '09999999999', 2, 1, 350000.00, '2026-08-22 09:30:00', 4, 4, 2),
+(8, 10, 'Htet Htet', '12/ABC(N)223344', '09012345678', 2, 1, 450000.00, '2026-08-22 09:30:00', 5, 5, 2),
+(9, 14, 'Su Wai', '12/ABC(N)667788', '09456781234', 2, 1, 900000.00, '2026-08-22 09:30:00', 9, 9, 2),
+(10, 18, 'Thiri Thiri', '12/ABC(N)012345', '09012345678', 2, 1, 1200000.00, '2026-08-23 14:10:00', 15, 15, 2),
+(11, 1, 'Mg Mg', '9/DEF(N)345678', '09134567890', 1, 2, 150000.00, '2026-08-23 14:10:00', 1, 1, 1),
+(12, 2, 'Hla Hla', '9/DEF(N)456789', '09245678901', 1, 2, 225000.00, '2026-08-23 14:10:00', 2, 2, 1),
+(13, 3, 'Min Min', '9/DEF(N)112233', '09356789012', 1, 2, 300000.00, '2026-08-24 10:45:00', 3, 3, 1),
+(14, 4, 'Mya Mya', '9/DEF(N)223344', '09467890123', 1, 2, 375000.00, '2026-08-24 10:45:00', 4, 4, 1),
+(15, 5, 'Ko Ko', '9/DEF(N)334455', '09578901234', 1, 2, 450000.00, '2026-08-24 10:45:00', 5, 5, 1),
+(16, 6, 'Khin Khin', '9/DEF(N)445566', '09689012345', 1, 2, 525000.00, '2026-08-25 13:25:00', 6, 6, 1),
+(17, 7, 'Nay Nay', '9/DEF(N)556677', '09790123456', 1, 2, 600000.00, '2026-08-25 13:25:00', 7, 7, 1),
+(18, 8, 'Wai Wai', '9/DEF(N)667788', '09801234567', 1, 2, 700000.00, '2026-08-25 13:25:00', 8, 8, 1),
+(19, 9, 'Phyu Phyu', '9/DEF(N)778899', '09912345678', 1, 2, 800000.00, '2026-08-26 09:50:00', 9, 9, 1),
+(20, 10, 'Su Mon', '9/DEF(N)889900', '09023456789', 1, 2, 900000.00, '2026-08-26 09:50:00', 10, 10, 1),
+(21, 1, 'Mg Mg', '9/DEF(N)345678', '09134567890', 1, 2, 1000000.00, '2026-08-26 09:50:00', 1, 1, 1),
+(22, 2, 'Hla Hla', '9/DEF(N)456789', '09245678901', 1, 2, 1100000.00, '2026-08-27 15:15:00', 2, 2, 1),
+(23, 3, 'Min Min', '9/DEF(N)112233', '09356789012', 1, 2, 1250000.00, '2026-08-27 15:15:00', 3, 3, 1),
+(24, 4, 'Mya Mya', '9/DEF(N)223344', '09467890123', 1, 2, 1500000.00, '2026-08-27 15:15:00', 4, 4, 1),
+(25, 5, 'Ko Ko', '9/DEF(N)334455', '09578901234', 1, 2, 2000000.00, '2026-08-28 11:05:00', 5, 5, 1),
+(26, 1, 'Aung Aung', '12/ABC(N)123456', '09111111111', 2, 1, 175000.00, '2026-08-28 11:05:00', 1, 1, 2),
+(27, 2, 'Su Su', '12/ABC(N)234567', '09222222222', 2, 1, 250000.00, '2026-08-28 11:05:00', 2, 2, 2),
+(28, 3, 'Kyaw Kyaw', '12/ABC(N)567890', '09333333333', 2, 1, 325000.00, '2026-08-29 10:30:00', 3, 3, 2),
+(29, 4, 'May May', '12/ABC(N)678901', '09444444444', 2, 1, 400000.00, '2026-08-29 10:30:00', 4, 4, 2),
+(30, 5, 'Tun Tun', '12/ABC(N)789012', '09555555555', 2, 1, 475000.00, '2026-08-29 10:30:00', 5, 5, 2),
+(31, 6, 'Ei Ei', '12/ABC(N)890123', '09666666666', 2, 1, 550000.00, '2026-08-30 13:40:00', 6, 6, 2),
+(32, 7, 'Zaw Zaw', '12/ABC(N)901234', '09777777777', 2, 1, 625000.00, '2026-08-30 13:40:00', 7, 7, 2),
+(33, 8, 'Thiri Thiri', '12/ABC(N)012345', '09888888888', 2, 1, 750000.00, '2026-08-30 13:40:00', 8, 8, 2),
+(34, 9, 'Aye Aye', '12/ABC(N)112233', '09999999999', 2, 1, 850000.00, '2026-08-31 09:20:00', 9, 9, 2),
+(35, 10, 'Htet Htet', '12/ABC(N)223344', '09012345678', 2, 1, 950000.00, '2026-08-31 09:20:00', 10, 10, 2),
+(36, 1, 'Aung Aung', '12/ABC(N)123456', '09111111111', 2, 1, 1050000.00, '2026-08-31 09:20:00', 1, 1, 2),
+(37, 2, 'Su Su', '12/ABC(N)234567', '09222222222', 2, 1, 1200000.00, '2026-09-01 14:00:00', 2, 2, 2),
+(38, 3, 'Kyaw Kyaw', '12/ABC(N)567890', '09333333333', 2, 1, 1350000.00, '2026-09-01 14:00:00', 3, 3, 2),
+(39, 4, 'May May', '12/ABC(N)678901', '09444444444', 2, 1, 1600000.00, '2026-09-01 14:00:00', 4, 4, 2),
+(40, 5, 'Tun Tun', '12/ABC(N)789012', '09555555555', 2, 1, 2200000.00, '2026-09-02 10:00:00', 5, 5, 2);
+UNLOCK TABLES;
